@@ -51,6 +51,12 @@ ga dan naar http://localhost:8080
 - medailles: goud vanaf 35, zilver vanaf 30, brons vanaf 25
 - winnaar = hoogste totaal. bij een gelijk totaal wint de hoogste score in ronde 2. is dat ook gelijk, dan de eerste in de lijst
 
+## Meest verbeterd
+
+- Meest verbeterd: de speler met de grootste vooruitgang van ronde 1 naar ronde 2.
+- Bij gelijke vooruitgang wint de speler die het eerst in de lijst staat.
+- Als niemand vooruitging, is het resultaat niemand.
+
 ## publiceren
 
 ga naar /admin/publiceer, dan gaat de uitslag naar de website van de club. de code staat in .env.

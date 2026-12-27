@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { countPassed, getAverage, getMedal, getTotal, getWinner } from '../stats.js';
+import { countPassed, getAverage, getMedal, getTotal, getWinner, findMostImproved } from '../stats.js';
 
 const players = JSON.parse(readFileSync(new URL('../scores.json', import.meta.url), 'utf8'));
 let failures = 0;
@@ -25,5 +25,14 @@ check('gelijke totalen volgen de README-regel', getWinner(tiedPlayers).naam, 'Yu
 check('gemiste ronde telt als nul', getTotal({ r1: 18, r2: null }), 18);
 check('aantal geslaagden', countPassed(players), 7);
 check('gemiddelde van lege lijst is null', getAverage([]), null);
+check('meest verbeterd kiest Emma', findMostImproved(players)?.naam, 'Emma');
+check('gelijke vooruitgang kiest eerste speler', findMostImproved([
+  { naam: 'A', r1: 10, r2: 14 },
+  { naam: 'B', r1: 8, r2: 12 },
+])?.naam, 'A');
+check('niemand vooruit geeft null', findMostImproved([
+  { naam: 'A', r1: 15, r2: 14 },
+  { naam: 'B', r1: 12, r2: 12 },
+]), null);
 
 if (failures > 0) process.exitCode = 1;

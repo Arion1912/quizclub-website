@@ -2,7 +2,7 @@
 // alles staat hier, dan moet je niet zoeken
 import http from 'http';
 import fs from 'fs';
-import { countPassed, getAverage, getMedal, getTotal, getWinner } from './stats.js';
+import { countPassed, getAverage, getMedal, getTotal, getWinner, findMostImproved } from './stats.js';
 
 const SITE_CODE = process.env.SITE_CODE;
 if (!SITE_CODE) {
@@ -77,6 +77,14 @@ const server = http.createServer(function (req, res) {
     html += '<p class="winnaar">Winnaar: ' + w.naam + ' (' + getTotal(w) + ')</p>';
     html += '<p>Geslaagd: ' + countPassed(data) + ' van ' + data.length + '</p>';
     html += '<p>Gemiddelde: ' + getAverage(data) + '</p>';
+    const improved = findMostImproved(data);
+    if (improved === null) {
+      html += '<p>Meest verbeterd: niemand</p>';
+    } else {
+      const gain = (improved.r2 ?? 0) - improved.r1;
+      html += '<p>Meest verbeterd: ' + improved.naam + ' (+' + gain + ')</p>';
+    }
+
     // confetti voor de winnaar!!
     html += '<script src="/lib/confetti.js"></script><script>feestregen();</script>';
     html += voet();

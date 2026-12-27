@@ -31,3 +31,16 @@ export function getAverage(players) {
 export function countPassed(players) {
   return players.filter((player) => getTotal(player) >= 20).length;
 }
+
+export function findMostImproved(players) {
+  let winner = null;
+  let bestGain = 0;
+  for (const player of players) {
+    const gain = (player.r2 ?? 0) - player.r1;
+    if (gain > bestGain) {
+      winner = player;
+      bestGain = gain;
+    }
+  }
+  return winner;
+}

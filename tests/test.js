@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { countPassed, getAverage, getMedal, getTotal, getWinner, findMostImproved } from '../stats.js';
+import { applyAnswer, clampTime, getResultCategory, getResultText, questions, useJoker } from '../public/quiz-logic.js';
 
 const players = JSON.parse(readFileSync(new URL('../scores.json', import.meta.url), 'utf8'));
 let failures = 0;
@@ -34,5 +35,37 @@ check('niemand vooruit geeft null', findMostImproved([
   { naam: 'A', r1: 15, r2: 14 },
   { naam: 'B', r1: 12, r2: 12 },
 ]), null);
+check('quiz heeft tien vragen', questions.length, 10);
+check('tijd blijft op nul na fout', clampTime(-15), 0);
+
+const firstCorrect = { time: 60, correct: 0, wrong: 0, skipped: 0 };
+applyAnswer(firstCorrect, true, true);
+check('eerste juiste poging geeft tien seconden', firstCorrect.time, 70);
+check('eerste juiste poging verhoogt juist', firstCorrect.correct, 1);
+
+const firstWrong = { time: 60, correct: 0, wrong: 0, skipped: 0 };
+applyAnswer(firstWrong, false, true);
+check('eerste fout kost vijf seconden', firstWrong.time, 55);
+
+const secondCorrect = { time: 60, correct: 0, wrong: 0, skipped: 0 };
+applyAnswer(secondCorrect, true, false);
+check('tweede juiste poging geeft vijf seconden', secondCorrect.time, 65);
+
+const secondWrong = { time: 60, correct: 0, wrong: 0, skipped: 0 };
+applyAnswer(secondWrong, false, false);
+check('tweede fout kost vijftien seconden', secondWrong.time, 45);
+check('tweede fout telt als fout', secondWrong.wrong, 1);
+
+check('uitstekende categorie bij acht juist', getResultCategory(8), 'uitstekend');
+check('goede categorie bij zes juist', getResultCategory(6), 'goed');
+check('gemiddelde categorie bij vier juist', getResultCategory(4), 'gemiddeld');
+check('slechte categorie bij drie juist', getResultCategory(3), 'slecht');
+check('tijd onder nul wordt nul', clampTime(-1), 0);
+check('resultaattekst bestaat', getResultText(8).length > 0, true);
+
+const jokerState = { jokerUsed: false, skipped: 0 };
+check('joker telt als overgeslagen', useJoker(jokerState), true);
+check('joker verhoogt overgeslagen', jokerState.skipped, 1);
+check('joker kan niet tweemaal gebruikt', useJoker(jokerState), false);
 
 if (failures > 0) process.exitCode = 1;

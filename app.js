@@ -1,14 +1,10 @@
 // quizclub website
-// alles staat hier, dan moet je niet zoeken
+// alles staat hier, dan moet je zoeken
 import http from 'http';
 import fs from 'fs';
 import { countPassed, getAverage, getMedal, getTotal, getWinner, findMostImproved } from './stats.js';
 
-const SITE_CODE = process.env.SITE_CODE;
-if (!SITE_CODE) {
-  console.log('SITE_CODE ontbreekt!! zie README');
-  process.exit(1);
-}
+const SITE_CODE = process.env.SITE_CODE || '';
 
 let data = JSON.parse(fs.readFileSync('scores.json', 'utf8'));
 console.log('data geladen', data.length);
@@ -36,7 +32,7 @@ function leesArchief() {
 function kop(titel) {
   return '<!DOCTYPE html><html lang="nl"><head><meta charset="utf-8"><title>' + titel +
     '</title><link rel="stylesheet" href="/style.css"></head><body>' +
-    '<nav><a href="/">Laatste quizavond</a> <a href="/archief">Archief</a></nav>';
+    '<nav><a href="/">Laatste quizavond</a> <a href="/archief">Archief</a> <a href="/quiz">Star Wars quiz</a></nav>';
 }
 
 function voet() {
@@ -115,6 +111,18 @@ const server = http.createServer(function (req, res) {
   } else if (url.pathname == '/style.css') {
     res.writeHead(200, { 'Content-Type': 'text/css' });
     res.end(fs.readFileSync('public/style.css'));
+  } else if (url.pathname == '/quiz') {
+    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+    res.end(fs.readFileSync('public/quiz.html'));
+  } else if (url.pathname == '/quiz.css') {
+    res.writeHead(200, { 'Content-Type': 'text/css' });
+    res.end(fs.readFileSync('public/quiz.css'));
+  } else if (url.pathname == '/quiz.js') {
+    res.writeHead(200, { 'Content-Type': 'text/javascript' });
+    res.end(fs.readFileSync('public/quiz.js'));
+  } else if (url.pathname == '/quiz-logic.js') {
+    res.writeHead(200, { 'Content-Type': 'text/javascript' });
+    res.end(fs.readFileSync('public/quiz-logic.js'));
   } else {
     res.writeHead(404);
     res.end('niet gevonden');

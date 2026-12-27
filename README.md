@@ -91,3 +91,33 @@ De details staan in docs/beslissingen/. De belangrijkste regels staan ook hierbo
 - Ik controleerde dit met node tests/test.js, node --check en git diff.
 - Voor de veiligheidswijzigingen controleerde ik licenties, packages, bestanden met agent-instructies en de scores van Jonas.
 - Ik gebruikte geen andere AI-tool voor deze repository.
+
+## Star Wars: Survive the Galaxy
+
+De website heeft een Star Wars-quiz met tien vragen over bekende films en personages.
+De speler begint met 60 seconden. Een juiste eerste poging geeft tien seconden extra. Een foute eerste poging kost vijf seconden. Een tweede juiste poging geeft vijf seconden, en een tweede fout antwoord kost vijftien seconden.
+
+De speler heeft één joker om een vraag over te slaan. Na afloop ziet de speler juiste, foute en overgeslagen vragen, overgebleven seconden en een passende Star Wars-boodschap.
+
+Belangrijke bestanden:
+
+- public/quiz.html: start-, quiz- en eindscherm.
+- public/quiz.css: sterren, kleuren, alarm en resultaatvormgeving.
+- public/quiz.js: timer, vragen, joker en score.
+- public/quiz-logic.js: testbare antwoord- en resultaatfuncties.
+- app.js: maakt de quiz bereikbaar op /quiz.
+
+## Quiz starten
+
+```powershell
+npm start
+```
+
+Open daarna http://localhost:3000/quiz.
+
+## AI-gebruik
+
+- GitHub Copilot met MAI Code 2 Flash gebruikte ik voor de quizstructuur, timerlogica, stijl en tests.
+- Ik controleerde de tien vragen op bekende Star Wars-inhoud.
+- De tests worden uitgevoerd met npm test.
+- De quiz moet ook handmatig in de browser worden getest met beide pogingen, de joker en het einde.

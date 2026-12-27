@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Star Wars: Survive the Galaxy</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/quiz.css">
+</head>
+<body class="quiz-page">
+  <main class="quiz-shell">
+    <header class="quiz-header">
+      <a class="back-link" href="/">← Terug naar quizclub</a>
+      <button id="soundButton" class="sound-button" type="button">Geluid aan</button>
+    </header>
+
+    <section id="startScreen" class="screen start-screen">
+      <p class="small-label">QUIZCLUB MISSIE</p>
+      <h1>Star Wars:<br><span>Survive the Galaxy</span></h1>
+      <p>Beantwoord tien vragen. Je begint met 60 seconden.</p>
+      <button id="startButton" class="primary-button" type="button">Start missie</button>
+    </section>
+
+    <section id="quizScreen" class="screen quiz-screen hidden">
+      <div class="quiz-status">
+        <div id="timer" class="timer">60</div>
+        <div class="progress-wrap">
+          <span id="questionNumber">Vraag 1 van 10</span>
+          <div class="progress-track"><div id="progressBar" class="progress-bar"></div></div>
+        </div>
+      </div>
+
+      <h2 id="questionText"></h2>
+      <div id="answers" class="answers"></div>
+      <p id="attemptText" class="attempt-text"></p>
+
+      <button id="jokerButton" class="joker-button" type="button">Joker gebruiken</button>
+    </section>
+
+    <section id="resultScreen" class="screen result-screen hidden">
+      <p class="small-label">MISSTERMINATIE</p>
+      <h2 id="resultTitle"></h2>
+      <p id="resultMessage"></p>
+      <div id="resultStats" class="result-stats"></div>
+      <button id="restartButton" class="primary-button" type="button">Opnieuw spelen</button>
+    </section>
+  </main>
+
+  <script type="module" src="/quiz.js"></script>
+</body>
+</html>

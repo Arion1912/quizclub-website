@@ -58,3 +58,23 @@ ga naar /admin/publiceer, dan gaat de uitslag naar de website van de club. de co
 ## todo
 
 zie NOTES.txt
+
+## Projectstructuur
+
+- app.js: start de website en bepaalt de routes.
+- stats.js: berekeningen over scores.
+- tests/test.js: gecontroleerde berekeningstesten.
+- docs/beslissingen/: korte uitleg over belangrijke besluiten.
+- AGENTS.md: regels voor een agent die aan dit project werkt.
+
+## Testen
+
+Voer na een wijziging dit commando uit:
+
+```powershell
+node tests/test.js
+```
+
+## Beslissingen
+
+De details staan in docs/beslissingen/. De belangrijkste regels staan ook hierboven in de quizregels.

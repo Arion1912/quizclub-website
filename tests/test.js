@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { countPassed, getAverage, getMedal, getTotal, getWinner } from './stats.js';
+import { countPassed, getAverage, getMedal, getTotal, getWinner } from '../stats.js';
 
-const players = JSON.parse(readFileSync(new URL('./scores.json', import.meta.url), 'utf8'));
+const players = JSON.parse(readFileSync(new URL('../scores.json', import.meta.url), 'utf8'));
 let failures = 0;
 const tiedPlayers = [
   { naam: 'Noor', r1: 18, r2: 16 },

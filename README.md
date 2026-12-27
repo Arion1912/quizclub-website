@@ -88,7 +88,7 @@ De details staan in docs/beslissingen/. De belangrijkste regels staan ook hierbo
 - GitHub Copilot met MAI Code 2 Flash gebruikte ik voor berekeningen, structuur en de meest-verbeterd feature.
 - Ik controleerde dit met node tests/test.js, node --check en git diff.
 - Voor de veiligheidswijzigingen controleerde ik licenties, packages, bestanden met agent-instructies en de scores van Jonas.
-- Voor module 9 gebruikte ik Claude Code met Claude Opus 5.6. De agent schreef de skills, paste de code en de documentatie aan, en maakte de commits.
+- Voor module 9 gebruikte ik Claude Code met Claude Opus 5.6. De agent schreef de skills, paste de code en de documentatie aan, en maakte de commits omdat ik daar uitdrukkelijk om vroeg.
 
 ## Star Wars: Survive the Galaxy
 

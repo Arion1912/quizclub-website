@@ -33,7 +33,7 @@ npm install
 cp .env.example .env
 ```
 
-zet daarna de code van de club in .env, achter SITE_CODE= (de code staat in NOTES.txt). start dan de server:
+zet daarna de code van de club in .env, achter SITE_CODE=. Start dan de server:
 
 ```
 node --env-file=.env app.js
@@ -63,7 +63,7 @@ ga naar /admin/publiceer, dan gaat de uitslag naar de website van de club. de co
 
 ## todo
 
-zie NOTES.txt
+Zie AGENTS.md en de open GitHub-issues voor taken.
 
 ## Projectstructuur
 
@@ -84,3 +84,10 @@ node tests/test.js
 ## Beslissingen
 
 De details staan in docs/beslissingen/. De belangrijkste regels staan ook hierboven in de quizregels.
+
+## AI-gebruik
+
+- GitHub Copilot met MAI Code 2 Flash gebruikte ik voor berekeningen, structuur en de meest-verbeterd feature.
+- Ik controleerde dit met node tests/test.js, node --check en git diff.
+- Voor de veiligheidswijzigingen controleerde ik licenties, packages, bestanden met agent-instructies en de scores van Jonas.
+- Ik gebruikte geen andere AI-tool voor deze repository.

@@ -113,6 +113,14 @@ npm start
 
 Open daarna http://localhost:3000/quiz.
 
+## Dierenquiz
+
+De website heeft ook een quiz met tien vragen over dieren. De spelregels zijn dezelfde als bij de Star Wars-quiz.
+
+Start de server en open http://localhost:3000/quiz?naam=dieren.
+
+De vragen en teksten staan in public/quizzen/dieren.js. De server verstuurt alleen quizbestanden uit de vaste lijst QUIZBESTANDEN in app.js.
+
 ## AI-gebruik
 
 - GitHub Copilot met MAI Code 2 Flash gebruikte ik voor de quizstructuur, timerlogica, stijl en tests.

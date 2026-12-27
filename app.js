@@ -6,6 +6,11 @@ import { countPassed, getAverage, getMedal, getTotal, getWinner, findMostImprove
 
 const SITE_CODE = process.env.SITE_CODE || '';
 
+// vaste lijst: alleen deze quizbestanden worden verstuurd
+const QUIZBESTANDEN = new Map([
+  ['dieren', 'public/quizzen/dieren.js'],
+]);
+
 let data = JSON.parse(fs.readFileSync('scores.json', 'utf8'));
 console.log('data geladen', data.length);
 
@@ -32,7 +37,7 @@ function leesArchief() {
 function kop(titel) {
   return '<!DOCTYPE html><html lang="nl"><head><meta charset="utf-8"><title>' + titel +
     '</title><link rel="stylesheet" href="/style.css"></head><body>' +
-    '<nav><a href="/">Laatste quizavond</a> <a href="/archief">Archief</a> <a href="/quiz">Star Wars quiz</a></nav>';
+    '<nav><a href="/">Laatste quizavond</a> <a href="/archief">Archief</a> <a href="/quiz">Star Wars quiz</a> <a href="/quiz?naam=dieren">Dierenquiz</a></nav>';
 }
 
 function voet() {
@@ -112,8 +117,24 @@ const server = http.createServer(function (req, res) {
     res.writeHead(200, { 'Content-Type': 'text/css' });
     res.end(fs.readFileSync('public/style.css'));
   } else if (url.pathname == '/quiz') {
+    const quizNaam = url.searchParams.get('naam');
+    if (quizNaam && !QUIZBESTANDEN.has(quizNaam)) {
+      res.writeHead(404);
+      res.end('niet gevonden');
+      return;
+    }
     res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
     res.end(fs.readFileSync('public/quiz.html'));
+  } else if (url.pathname.startsWith('/quizzen/')) {
+    // de naam uit de URL dient alleen om in de vaste lijst te zoeken
+    const bestand = QUIZBESTANDEN.get(url.pathname.slice('/quizzen/'.length).replace(/\.js$/, ''));
+    if (!bestand) {
+      res.writeHead(404);
+      res.end('niet gevonden');
+      return;
+    }
+    res.writeHead(200, { 'Content-Type': 'text/javascript; charset=utf-8' });
+    res.end(fs.readFileSync(bestand));
   } else if (url.pathname == '/quiz.css') {
     res.writeHead(200, { 'Content-Type': 'text/css' });
     res.end(fs.readFileSync('public/quiz.css'));

@@ -1,4 +1,15 @@
-import { questions, clampTime, applyAnswer, getResultCategory, getResultText, useJoker as skipQuestion } from './quiz-logic.js';
+import { questions as starWarsQuestions, clampTime, applyAnswer, getResultCategory, getResultText, useJoker as skipQuestion } from './quiz-logic.js';
+
+// zonder naam in de URL is dit de Star Wars-quiz
+const quizNaam = new URLSearchParams(window.location.search).get('naam');
+const extraQuiz = quizNaam ? await import('/quizzen/' + encodeURIComponent(quizNaam) + '.js') : null;
+const questions = extraQuiz ? extraQuiz.questions : starWarsQuestions;
+
+if (extraQuiz) {
+  document.title = extraQuiz.titel;
+  document.querySelector('#quizTitle').textContent = extraQuiz.titel;
+  document.querySelector('#quizIntro').textContent = extraQuiz.intro;
+}
 
 const startScreen = document.querySelector('#startScreen');
 const quizScreen = document.querySelector('#quizScreen');
@@ -186,7 +197,9 @@ function endQuiz(wonByQuestions) {
   const category = getResultCategory(state.correct);
   resultScreen.classList.add(category);
   document.querySelector('#resultTitle').textContent = wonByQuestions ? 'Missie voltooid' : 'Tijd op';
-  document.querySelector('#resultMessage').textContent = getResultText(state.correct);
+  document.querySelector('#resultMessage').textContent = extraQuiz
+    ? extraQuiz.resultaatteksten[category]
+    : getResultText(state.correct);
 
   document.querySelector('#resultStats').textContent = '';
   const stats = [

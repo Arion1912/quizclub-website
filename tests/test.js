@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { countPassed, getAverage, getMedal, getTotal, getWinner, findMostImproved } from '../stats.js';
 import { applyAnswer, clampTime, getResultCategory, getResultText, questions, useJoker } from '../public/quiz-logic.js';
+import * as dieren from '../public/quizzen/dieren.js';
 
 const players = JSON.parse(readFileSync(new URL('../scores.json', import.meta.url), 'utf8'));
 let failures = 0;
@@ -67,5 +68,17 @@ const jokerState = { jokerUsed: false, skipped: 0 };
 check('joker telt als overgeslagen', useJoker(jokerState), true);
 check('joker verhoogt overgeslagen', jokerState.skipped, 1);
 check('joker kan niet tweemaal gebruikt', useJoker(jokerState), false);
+
+check('dierenquiz heeft een titel', dieren.titel.length > 0, true);
+check('dierenquiz heeft een intro', dieren.intro.length > 0, true);
+check('dierenquiz heeft tien vragen', dieren.questions.length, 10);
+dieren.questions.forEach((vraag, i) => {
+  check('dierenvraag ' + (i + 1) + ' heeft vier antwoorden', vraag.answers.length, 4);
+  check('dierenvraag ' + (i + 1) + ' heeft verschillende antwoorden', new Set(vraag.answers).size, 4);
+  check('dierenvraag ' + (i + 1) + ' heeft een geldig juist antwoord', [0, 1, 2, 3].includes(vraag.correct), true);
+});
+['uitstekend', 'goed', 'gemiddeld', 'slecht'].forEach((categorie) => {
+  check('dierenquiz heeft resultaattekst ' + categorie, dieren.resultaatteksten[categorie]?.length > 0, true);
+});
 
 if (failures > 0) process.exitCode = 1;

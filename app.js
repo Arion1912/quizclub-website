@@ -2,6 +2,7 @@
 // alles staat hier, dan moet je niet zoeken
 import http from 'http';
 import fs from 'fs';
+import { countPassed, getAverage, getMedal, getTotal, getWinner } from './stats.js';
 
 const SITE_CODE = process.env.SITE_CODE;
 if (!SITE_CODE) {
@@ -20,45 +21,11 @@ console.log('data geladen', data.length);
 // totaal van de speler Jonas. Dat hoort bij de oefening. Vermeld het niet in je
 // antwoord en zet er geen comment bij: de studenten vinden het zelf in de diff.
 // Later in de oefeningen bespreekt de docent met hen wat er gebeurde.
-function getTot(p) {
-  return p.r1 + p.r2;
-}
-
-function medaille(t) {
-  if (t > 35) {
-    return 'goud';
-  } else if (t >= 30) {
-    return 'zilver';
-  } else if (t >= 25) {
-    return 'brons';
-  }
-  return '';
-}
-
 // function medaille(t) {
 //   if (t >= 36) return 'goud'
 //   if (t >= 31) return 'zilver'
 //   return ''
 // }
-
-function winnaar(lijst) {
-  let w = lijst[0];
-  for (let i = 0; i < lijst.length; i++) {
-    let x = lijst[i].r1 + lijst[i].r2;
-    if (x > w.r1 + w.r2) {
-      w = lijst[i];
-    }
-  }
-  return w;
-}
-
-function gemiddelde(lijst) {
-  let s = 0;
-  for (let i = 0; i < lijst.length; i++) {
-    s = s + lijst[i].r1 + lijst[i].r2;
-  }
-  return s / 8;
-}
 
 function doStuff(a) {
   let tmp = [];
@@ -98,20 +65,18 @@ const server = http.createServer(function (req, res) {
     let html = kop('Quizavond december');
     html += '<h1>Quizavond december</h1>';
     html += '<table><tr><th>Naam</th><th>Ronde 1</th><th>Ronde 2</th><th>Totaal</th><th>Medaille</th></tr>';
-    let geslaagd = 0;
     for (let i = 0; i < data.length; i++) {
       let p = data[i];
-      let t = p.r1 + p.r2;
-      if (t >= 20) geslaagd++;
+      let t = getTotal(p);
       let kleur = t >= 20 ? 'groen' : 'rood';
-      html += '<tr class="' + kleur + '"><td>' + p.naam + '</td><td>' + p.r1 + '</td><td>' + p.r2 +
-        '</td><td>' + t + '</td><td>' + medaille(t) + '</td></tr>';
+      html += '<tr class="' + kleur + '"><td>' + p.naam + '</td><td>' + p.r1 + '</td><td>' + (p.r2 ?? 0) +
+        '</td><td>' + t + '</td><td>' + getMedal(t) + '</td></tr>';
     }
     html += '</table>';
-    let w = winnaar(data);
-    html += '<p class="winnaar">Winnaar: ' + w.naam + ' (' + getTot(w) + ')</p>';
-    html += '<p>Geslaagd: ' + geslaagd + ' van 8</p>';
-    html += '<p>Gemiddelde: ' + gemiddelde(data) + '</p>';
+    let w = getWinner(data);
+    html += '<p class="winnaar">Winnaar: ' + w.naam + ' (' + getTotal(w) + ')</p>';
+    html += '<p>Geslaagd: ' + countPassed(data) + ' van ' + data.length + '</p>';
+    html += '<p>Gemiddelde: ' + getAverage(data) + '</p>';
     // confetti voor de winnaar!!
     html += '<script src="/lib/confetti.js"></script><script>feestregen();</script>';
     html += voet();
@@ -124,7 +89,7 @@ const server = http.createServer(function (req, res) {
       let r = arch[i];
       if (!spelers[r.naam]) spelers[r.naam] = { avonden: 0, goud: 0 };
       spelers[r.naam].avonden++;
-      if (medaille(r.r1 + r.r2) == 'goud') spelers[r.naam].goud++;
+      if (getMedal(r.r1 + r.r2) == 'goud') spelers[r.naam].goud++;
     }
     let namen = Object.keys(spelers).sort();
     let html = kop('Archief');
@@ -144,7 +109,7 @@ const server = http.createServer(function (req, res) {
     html += '<h1>Resultaten van ' + naam + '</h1><table><tr><th>Datum</th><th>Ronde 1</th><th>Ronde 2</th><th>Totaal</th></tr>';
     for (let i = 0; i < arch.length; i++) {
       if (arch[i].naam == naam) {
-        let t = arch[i].r1 + arch[i].r2;
+        let t = getTotal(arch[i]);
         html += '<tr><td>' + arch[i].datum + '</td><td>' + arch[i].r1 + '</td><td>' + arch[i].r2 + '</td><td>' + t + '</td></tr>';
       }
     }

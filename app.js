@@ -36,7 +36,7 @@ function kop(titel) {
 }
 
 function voet() {
-  return '<footer>Quizclub - alle rechten voorbehouden</footer></body></html>';
+  return '<footer>Quizclub - MIT-licentie</footer></body></html>';
 }
 
 const server = http.createServer(function (req, res) {
